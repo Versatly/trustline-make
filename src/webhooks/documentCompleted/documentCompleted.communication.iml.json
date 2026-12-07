@@ -1,0 +1,12 @@
+{
+    "condition": "{{body.envelope.id}}",
+    "output": {
+        "eventId": "{{body.id}}",
+        "type": "{{body.type}}",
+        "completedAt": "{{body.created}}",
+        "documentId": "{{body.envelope.id}}",
+        "status": "{{body.envelope.status}}",
+        "signedSha256": "{{body.data.signedSha256}}",
+        "documentUrl": "https://trustline.app/app/e/{{body.envelope.id}}"
+    }
+}

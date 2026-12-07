@@ -1,0 +1,30 @@
+{
+    "baseUrl": "https://trustline.app/api/v1",
+    "headers": {
+        "Authorization": "Bearer {{connection.apiKey}}",
+        "User-Agent": "make-trustline"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.msg, 'Trustline returned an unexpected error.')}} {{body.hint}}",
+            "type": "RuntimeError",
+            "401": {
+                "type": "InvalidAccessTokenError",
+                "message": "[401] {{ifempty(body.msg, 'Invalid API key.')}} Create a new API key in Trustline under Agents and API keys."
+            },
+            "402": {
+                "type": "RuntimeError",
+                "message": "[402] {{ifempty(body.msg, 'Sending needs an active plan or trial.')}} {{body.details.checkoutUrl}}"
+            },
+            "429": {
+                "type": "RateLimitError",
+                "message": "[429] {{ifempty(body.msg, 'Too many requests.')}}"
+            }
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

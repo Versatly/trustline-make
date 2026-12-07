@@ -1,0 +1,9 @@
+[
+    {"name": "documentId", "type": "text", "label": "Document ID"},
+    {"name": "status", "type": "text", "label": "Status"},
+    {"name": "completedAt", "type": "date", "label": "Completed at"},
+    {"name": "signedSha256", "type": "text", "label": "Signed PDF SHA-256"},
+    {"name": "documentUrl", "type": "url", "label": "Document URL"},
+    {"name": "eventId", "type": "text", "label": "Event ID"},
+    {"name": "type", "type": "text", "label": "Event type"}
+]

@@ -1,0 +1,9 @@
+{
+    "id": "env_jghpayz217jpf9xg",
+    "status": "sent",
+    "title": "Integration test agreement",
+    "documentUrl": "https://trustline.app/app/e/env_jghpayz217jpf9xg",
+    "signers": [
+        {"id": "sgn_rgwak2zhsa80930d", "email": "ada@integrations.example", "order": 1, "status": "notified", "turn": true}
+    ]
+}

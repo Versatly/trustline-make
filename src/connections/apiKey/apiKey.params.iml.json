@@ -1,0 +1,10 @@
+[
+    {
+        "name": "apiKey",
+        "type": "password",
+        "label": "API key",
+        "help": "Create an API key in Trustline under Agents and API keys (https://trustline.app/app/agents). Keys start with tlk_.",
+        "required": true,
+        "editable": true
+    }
+]

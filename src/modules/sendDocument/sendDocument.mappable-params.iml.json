@@ -1,0 +1,45 @@
+[
+    {"name": "title", "type": "text", "label": "Title", "help": "Shown to signers and in the audit certificate.", "required": true},
+    {
+        "name": "source",
+        "type": "select",
+        "label": "Document source",
+        "required": true,
+        "default": "text",
+        "options": [
+            {
+                "label": "Text",
+                "value": "text",
+                "nested": [
+                    {"name": "text", "type": "text", "label": "Document text", "help": "Plain text. Trustline turns it into a PDF with a signature and date line per signer.", "multiline": true, "required": true}
+                ]
+            },
+            {
+                "label": "PDF file",
+                "value": "pdf",
+                "nested": [
+                    {"name": "fileName", "type": "filename", "label": "File name", "semantic": "file:name"},
+                    {"name": "data", "type": "buffer", "label": "Data", "help": "A PDF up to 20 MB.", "semantic": "file:data", "required": true}
+                ]
+            }
+        ]
+    },
+    {
+        "name": "signers",
+        "type": "array",
+        "label": "Signers",
+        "required": true,
+        "spec": {
+            "type": "collection",
+            "label": "Signer",
+            "spec": [
+                {"name": "name", "type": "text", "label": "Name", "required": true},
+                {"name": "email", "type": "email", "label": "Email", "required": true},
+                {"name": "order", "type": "uinteger", "label": "Signing order", "help": "1 signs first. Leave empty to invite everyone at once.", "validate": {"min": 1, "max": 50}}
+            ]
+        }
+    },
+    {"name": "message", "type": "text", "label": "Message to signers", "multiline": true},
+    {"name": "expiresInDays", "type": "uinteger", "label": "Expires in (days)", "validate": {"min": 1, "max": 365}},
+    {"name": "draft", "type": "boolean", "label": "Save as draft", "help": "Save a draft instead of emailing the signers now.", "default": false}
+]

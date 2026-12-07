@@ -1,0 +1,4 @@
+[
+    {"label": "Documents", "modules": ["watchDocumentCompleted", "sendDocument", "getDocument", "getDownloadLinks", "listDocuments"]},
+    {"label": "Other", "modules": ["makeAnApiCall"]}
+]

@@ -1,0 +1,150 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": "general/common.json",
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "apiKey": {
+                "label": "Trustline",
+                "codeFiles": {
+                    "communication": "connections/apiKey/apiKey.communication.iml.json",
+                    "params": "connections/apiKey/apiKey.params.iml.json"
+                },
+                "connectionType": "basic"
+            }
+        },
+        "webhook": {
+            "documentCompleted": {
+                "label": "Trustline document completed",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "webhooks/documentCompleted/documentCompleted.communication.iml.json",
+                    "params": "webhooks/documentCompleted/documentCompleted.params.iml.json",
+                    "attach": "webhooks/documentCompleted/documentCompleted.attach.iml.json",
+                    "detach": "webhooks/documentCompleted/documentCompleted.detach.iml.json"
+                },
+                "webhookType": "web"
+            }
+        },
+        "module": {
+            "watchDocumentCompleted": {
+                "moduleType": "instant_trigger",
+                "label": "Watch completed documents",
+                "description": "Triggers when every signer has signed a document and the signed PDF and audit certificate are ready.",
+                "webhook": "documentCompleted",
+                "codeFiles": {
+                    "communication": "modules/watchDocumentCompleted/watchDocumentCompleted.communication.iml.json",
+                    "mappableParams": "modules/watchDocumentCompleted/watchDocumentCompleted.mappable-params.iml.json",
+                    "staticParams": "modules/watchDocumentCompleted/watchDocumentCompleted.static-params.iml.json",
+                    "interface": "modules/watchDocumentCompleted/watchDocumentCompleted.interface.iml.json",
+                    "samples": "modules/watchDocumentCompleted/watchDocumentCompleted.samples.iml.json"
+                },
+                "annotations": {
+                    "readOnlyHint": true,
+                    "openWorldHint": true
+                }
+            },
+            "sendDocument": {
+                "moduleType": "action",
+                "label": "Send a document for signature",
+                "description": "Creates a document from text or a PDF and emails each signer a signing link.",
+                "actionCrud": "create",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "modules/sendDocument/sendDocument.communication.iml.json",
+                    "mappableParams": "modules/sendDocument/sendDocument.mappable-params.iml.json",
+                    "interface": "modules/sendDocument/sendDocument.interface.iml.json",
+                    "samples": "modules/sendDocument/sendDocument.samples.iml.json"
+                },
+                "annotations": {
+                    "readOnlyHint": false,
+                    "destructiveHint": false,
+                    "openWorldHint": true
+                }
+            },
+            "getDocument": {
+                "moduleType": "action",
+                "label": "Get a document status",
+                "description": "Returns a document's status and each signer's status.",
+                "actionCrud": "read",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "modules/getDocument/getDocument.communication.iml.json",
+                    "mappableParams": "modules/getDocument/getDocument.mappable-params.iml.json",
+                    "interface": "modules/getDocument/getDocument.interface.iml.json",
+                    "samples": "modules/getDocument/getDocument.samples.iml.json"
+                },
+                "annotations": {
+                    "readOnlyHint": true,
+                    "openWorldHint": true
+                }
+            },
+            "getDownloadLinks": {
+                "moduleType": "action",
+                "label": "Get download links",
+                "description": "Returns 1-hour links to the signed PDF and audit certificate, or to the original PDF before completion.",
+                "actionCrud": "read",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "modules/getDownloadLinks/getDownloadLinks.communication.iml.json",
+                    "mappableParams": "modules/getDownloadLinks/getDownloadLinks.mappable-params.iml.json",
+                    "interface": "modules/getDownloadLinks/getDownloadLinks.interface.iml.json",
+                    "samples": "modules/getDownloadLinks/getDownloadLinks.samples.iml.json"
+                },
+                "annotations": {
+                    "readOnlyHint": true,
+                    "openWorldHint": true
+                }
+            },
+            "listDocuments": {
+                "moduleType": "search",
+                "label": "List documents",
+                "description": "Returns documents, optionally filtered by status.",
+                "actionCrud": "read",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "modules/listDocuments/listDocuments.communication.iml.json",
+                    "mappableParams": "modules/listDocuments/listDocuments.mappable-params.iml.json",
+                    "interface": "modules/listDocuments/listDocuments.interface.iml.json",
+                    "samples": "modules/listDocuments/listDocuments.samples.iml.json"
+                },
+                "annotations": {
+                    "readOnlyHint": true,
+                    "openWorldHint": true
+                }
+            },
+            "makeAnApiCall": {
+                "moduleType": "universal",
+                "label": "Make an API call",
+                "description": "Performs an arbitrary authorized API call to the Trustline API.",
+                "connection": "apiKey",
+                "codeFiles": {
+                    "communication": "modules/makeAnApiCall/makeAnApiCall.communication.iml.json",
+                    "mappableParams": "modules/makeAnApiCall/makeAnApiCall.mappable-params.iml.json",
+                    "interface": "modules/makeAnApiCall/makeAnApiCall.interface.iml.json",
+                    "samples": "modules/makeAnApiCall/makeAnApiCall.samples.iml.json"
+                },
+                "annotations": {
+                    "arbitraryCallHint": true,
+                    "openWorldHint": true
+                }
+            }
+        },
+        "rpc": {},
+        "function": {},
+        "endpoint": {}
+    },
+    "origins": [
+        {
+            "label": "Production",
+            "baseUrl": "https://us1.make.com/api",
+            "appId": "trustline-set-after-create",
+            "appVersion": 1,
+            "apikeyFile": "../.secrets/apikey"
+        }
+    ]
+}

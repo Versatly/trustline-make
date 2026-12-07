@@ -1,0 +1,25 @@
+{
+  "name": "trustline-make",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Trustline e-signature custom app for Make (Make Apps SDK local-development format) with tests.",
+  "license": "MIT",
+  "author": "Versatly Holdings, LLC <pedro@trustline.app>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Versatly/trustline-make.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "test:live": "node --test --test-concurrency=1 test/live.test.mjs",
+    "validate": "node scripts/validate-schemas.mjs",
+    "check": "npm test && npm run -s validate"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

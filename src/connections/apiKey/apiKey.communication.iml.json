@@ -1,0 +1,25 @@
+{
+    "url": "https://trustline.app/api/v1/account",
+    "method": "GET",
+    "headers": {
+        "Authorization": "Bearer {{parameters.apiKey}}"
+    },
+    "response": {
+        "metadata": {
+            "type": "text",
+            "value": "Trustline {{ifempty(body.plan, 'account')}}"
+        },
+        "error": {
+            "message": "[{{statusCode}}] {{ifempty(body.msg, 'Could not verify the API key.')}}",
+            "401": {
+                "type": "InvalidAccessTokenError",
+                "message": "[401] Invalid API key. Create a new key in Trustline under Agents and API keys."
+            }
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

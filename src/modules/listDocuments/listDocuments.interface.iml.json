@@ -1,0 +1,6 @@
+[
+    {"name": "id", "type": "text", "label": "Document ID"},
+    {"name": "title", "type": "text", "label": "Title"},
+    {"name": "status", "type": "text", "label": "Status"},
+    {"name": "documentUrl", "type": "url", "label": "Document URL"}
+]

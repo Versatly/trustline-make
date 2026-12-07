@@ -1,0 +1,23 @@
+{
+    "url": "/envelopes",
+    "method": "POST",
+    "body": {
+        "title": "{{parameters.title}}",
+        "text": "{{if(parameters.source = 'text', parameters.text, undefined)}}",
+        "pdf": "{{if(parameters.source = 'pdf', toString(parameters.data, 'base64'), undefined)}}",
+        "signers": "{{parameters.signers}}",
+        "message": "{{ifempty(parameters.message, undefined)}}",
+        "expiresInDays": "{{ifempty(parameters.expiresInDays, undefined)}}",
+        "send": "{{if(parameters.draft, false, true)}}"
+    },
+    "type": "json",
+    "response": {
+        "output": {
+            "id": "{{body.id}}",
+            "status": "{{body.status}}",
+            "title": "{{parameters.title}}",
+            "signers": "{{body.signers}}",
+            "documentUrl": "https://trustline.app/app/e/{{body.id}}"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "url": "/envelopes/{{encodeURL(trim(parameters.documentId))}}",
+    "method": "GET",
+    "response": {
+        "output": {
+            "id": "{{body.id}}",
+            "status": "{{body.status}}",
+            "signedSha256": "{{body.signedSha256}}",
+            "signers": "{{body.signers}}",
+            "documentUrl": "https://trustline.app/app/e/{{body.id}}"
+        }
+    }
+}

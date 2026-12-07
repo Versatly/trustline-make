@@ -1,0 +1,11 @@
+{
+    "url": "/envelopes/{{encodeURL(trim(parameters.documentId))}}/download",
+    "method": "GET",
+    "response": {
+        "output": {
+            "signedPdfUrl": "{{body.pdf}}",
+            "certificateUrl": "{{body.cert}}",
+            "originalUrl": "{{body.original}}"
+        }
+    }
+}

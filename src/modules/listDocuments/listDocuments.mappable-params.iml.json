@@ -1,0 +1,16 @@
+[
+    {
+        "name": "status",
+        "type": "select",
+        "label": "Status",
+        "options": [
+            {"label": "Draft", "value": "draft"},
+            {"label": "Awaiting approval", "value": "awaiting_approval"},
+            {"label": "Sent", "value": "sent"},
+            {"label": "Completed", "value": "completed"},
+            {"label": "Declined", "value": "declined"},
+            {"label": "Voided", "value": "voided"}
+        ]
+    },
+    {"name": "limit", "type": "uinteger", "label": "Limit", "help": "Maximum number of documents to return.", "default": 50, "required": true, "validate": {"min": 1, "max": 200}}
+]

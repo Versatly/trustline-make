@@ -1,0 +1,15 @@
+{
+    "url": "/webhooks",
+    "method": "POST",
+    "body": {
+        "url": "{{webhook.url}}",
+        "events": [
+            "envelope.completed"
+        ]
+    },
+    "response": {
+        "data": {
+            "webhookId": "{{body.id}}"
+        }
+    }
+}

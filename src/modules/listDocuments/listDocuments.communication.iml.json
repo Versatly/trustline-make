@@ -1,0 +1,18 @@
+{
+    "url": "/envelopes",
+    "method": "GET",
+    "qs": {
+        "status": "{{ifempty(parameters.status, undefined)}}",
+        "limit": "{{parameters.limit}}"
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body}}",
+        "output": {
+            "id": "{{item.id}}",
+            "title": "{{item.title}}",
+            "status": "{{item.status}}",
+            "documentUrl": "https://trustline.app/app/e/{{item.id}}"
+        }
+    }
+}

@@ -1,0 +1,5 @@
+[
+    {"name": "signedPdfUrl", "type": "url", "label": "Signed PDF URL (valid 1 hour)"},
+    {"name": "certificateUrl", "type": "url", "label": "Audit certificate URL (valid 1 hour)"},
+    {"name": "originalUrl", "type": "url", "label": "Original PDF URL (before completion, valid 1 hour)"}
+]

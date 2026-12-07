@@ -1,0 +1,16 @@
+[
+    {"name": "id", "type": "text", "label": "Document ID"},
+    {"name": "status", "type": "text", "label": "Status"},
+    {"name": "title", "type": "text", "label": "Title"},
+    {"name": "documentUrl", "type": "url", "label": "Document URL"},
+    {
+        "name": "signers", "type": "array", "label": "Signers",
+        "spec": {"type": "collection", "spec": [
+            {"name": "id", "type": "text", "label": "Signer ID"},
+            {"name": "email", "type": "email", "label": "Email"},
+            {"name": "order", "type": "uinteger", "label": "Signing order"},
+            {"name": "status", "type": "text", "label": "Status"},
+            {"name": "turn", "type": "boolean", "label": "Their turn"}
+        ]}
+    }
+]
